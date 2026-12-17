@@ -4,6 +4,8 @@
 
 A hands-on path from Spark fundamentals to production-grade data engineering. Each module pairs concise notes with runnable examples, exercises, hints, and worked solutions.
 
+For the complete phased curriculum, job-readiness checklist, portfolio projects, and an honest coverage map, start with the [Complete PySpark and Data Engineering Learning Roadmap](PYSPARK_COMPLETE_LEARNING_ROADMAP.md).
+
 ## Start here
 
 1. Open [notebooks/01_create_spark_session.ipynb](notebooks/01_create_spark_session.ipynb) to start a local Spark session and build your first DataFrame.
