@@ -1,3 +1,4 @@
+6. Explore UDFs, nested data, SQL, MLlib, Pandas API on Spark, Spark Connect, and Kafka in the [ecosystem APIs exercise](notebooks/06_pyspark_ecosystem_apis_mllib_connect_kafka.ipynb). Optional integrations explain their setup requirements.
 # PySpark Practice
 
 A hands-on path from Spark fundamentals to production-grade data engineering. Each module pairs concise notes with runnable examples, exercises, hints, and worked solutions.
@@ -92,6 +93,12 @@ A hands-on path from Spark fundamentals to production-grade data engineering. Ea
 - MLlib pipelines, estimators, and evaluation
 - Graph processing with GraphFrames as an optional extension
 - Lakehouse formats, catalogs, resource sizing, cost, and production architecture
+
+### Ecosystem lab
+- UDFs and Pandas UDFs with Arrow
+- Nested structs, arrays, explode, and higher-order functions
+- Spark SQL views, catalogs, and MLlib pipelines
+- Optional Pandas API on Spark, Spark Connect, and Kafka
 
 ## Suggested projects
 
