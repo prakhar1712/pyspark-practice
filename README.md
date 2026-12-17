@@ -8,7 +8,7 @@ A hands-on path from Spark fundamentals to production-grade data engineering. Ea
 2. Run it in Jupyter, VS Code, or Google Colab. The notebook installs PySpark with `%pip install pyspark`; a Java runtime is also needed for local Spark.
 3. Try the [guided retail orders exercise](notebooks/02_guided_retail_orders_exercise.ipynb). It explains why PySpark is used, walks through data quality and analytics tasks, and gives staged hints.
 4. The notebook includes runnable worked-solution cells after the tasks, expected results, and a folded detailed walkthrough. Try the exercise first, then compare your work.
-5. Continue with [the advanced performance and streaming exercise](notebooks/03_advanced_performance_and_streaming.ipynb) for skew, salting, broadcast joins, partition tuning, caching, AQE, and event-time streaming. It includes hints and runnable worked solutions.
+5. Continue with [the advanced PySpark exercise](notebooks/03_advanced_performance_and_streaming.ipynb) for skew, salting, broadcast joins, partition tuning, caching, AQE, analytical window functions, RDDs, and event-time streaming. It includes hints and runnable worked solutions.
 
 ## Learning roadmap
 
