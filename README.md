@@ -1,4 +1,5 @@
 6. Explore UDFs, nested data, SQL, MLlib, Pandas API on Spark, Spark Connect, and Kafka in the [ecosystem APIs exercise](notebooks/06_pyspark_ecosystem_apis_mllib_connect_kafka.ipynb). Optional integrations explain their setup requirements.
+7. Practice JDBC and cloud data sources, checkpoint recovery, Spark History Server, and cluster security in the [data sources and production reliability exercise](notebooks/07_data_sources_streaming_recovery_monitoring_security.ipynb).
 # PySpark Practice
 
 A hands-on path from Spark fundamentals to production-grade data engineering. Each module pairs concise notes with runnable examples, exercises, hints, and worked solutions.
@@ -130,3 +131,10 @@ A hands-on path from Spark fundamentals to production-grade data engineering. Ea
 - Keep local examples small, but reason about partitions and shuffles as if data were large.
 - Record the Spark/Python versions used when examples depend on version-specific behavior.
 - Treat retries and backfills as normal: design stable keys, deterministic transformations, and idempotent writes.
+
+## More production practice
+
+- JDBC and cloud data sources
+- Streaming checkpoint recovery and stateful event-time considerations
+- Event logs and the Spark History Server
+- Cluster security: identities, secrets, encryption, permissions, and audit
