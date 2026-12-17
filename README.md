@@ -1,14 +1,14 @@
 # PySpark Practice
 
-A hands-on path from Spark fundamentals to production-grade data engineering. Each module will pair concise notes with runnable examples, exercises, and small projects.
+A hands-on path from Spark fundamentals to production-grade data engineering. Each module pairs concise notes with runnable examples, exercises, hints, and worked solutions.
 
 ## Start here
 
 1. Open [notebooks/01_create_spark_session.ipynb](notebooks/01_create_spark_session.ipynb) to start a local Spark session and build your first DataFrame.
-2. Run it in Jupyter, VS Code, or Google Colab. The notebook installs PySpark with `%pip install pyspark`; a Java runtime is also needed for local Spark.
-3. Try the [guided retail orders exercise](notebooks/02_guided_retail_orders_exercise.ipynb). It explains why PySpark is used, walks through data quality and analytics tasks, and gives staged hints.
-4. The notebook includes runnable worked-solution cells after the tasks, expected results, and a folded detailed walkthrough. Try the exercise first, then compare your work.
-5. Continue with [the advanced PySpark exercise](notebooks/03_advanced_performance_and_streaming.ipynb) for skew, salting, broadcast joins, partition tuning, caching, AQE, analytical window functions, RDDs, and event-time streaming. It includes hints and runnable worked solutions.
+2. Run it in Jupyter, VS Code, or Google Colab. A Java runtime is needed for local Spark.
+3. Try the [guided retail orders exercise](notebooks/02_guided_retail_orders_exercise.ipynb), then continue to the [advanced performance and streaming exercise](notebooks/03_advanced_performance_and_streaming.ipynb).
+4. Learn incremental ingestion, CDC, replay safety, quality checks, and optional Delta Lake in [notebooks/04_incremental_lakehouse_quality.ipynb](notebooks/04_incremental_lakehouse_quality.ipynb).
+5. Practice deeper window and RDD patterns, PySpark testing, Spark UI diagnostics, deployment, orchestration, and streaming recovery in [notebooks/05_production_operations_testing_windows_rdds.ipynb](notebooks/05_production_operations_testing_windows_rdds.ipynb).
 
 ## Learning roadmap
 
@@ -17,129 +17,109 @@ A hands-on path from Spark fundamentals to production-grade data engineering. Ea
 - Relational tables, schemas, data types, nulls, and basic SQL
 - Why distributed computing is useful; parallelism, partitioning, and data locality
 - Spark overview: driver, executors, cluster manager, application, job, stage, task, and DAG
-- Spark's lazy evaluation model and fault tolerance
+- Lazy evaluation and fault tolerance
 
 ### 2. Environment and Spark sessions
 - Installing PySpark and setting up Java
-- Local mode versus a cluster
-- Creating and stopping a `SparkSession`
-- Application names, session reuse, SQL configuration, and runtime configuration
-- Spark UI basics and reading application logs
+- Local mode versus a cluster; creating and configuring a `SparkSession`
+- Application names, session reuse, SQL and runtime configuration
+- Spark UI basics and application logs
 
 ### 3. DataFrame essentials
 - Creating DataFrames from Python objects, files, and RDDs
-- `Row`, inferred schemas, explicit `StructType` / `StructField` schemas
-- Inspecting data with `show`, `printSchema`, `columns`, and `dtypes`
-- Selecting, aliasing, renaming, adding, and dropping columns
-- Filtering, sorting, limiting, distinct values, and removing duplicates
-- Actions versus transformations; narrow versus wide transformations
+- `Row`, inferred schemas, explicit `StructType`/`StructField` schemas
+- Inspecting, selecting, renaming, filtering, sorting, and deduplicating
+- Actions and transformations; narrow and wide transformations
 
 ### 4. Columns, expressions, and built-in functions
-- Column expressions and the `pyspark.sql.functions` API
-- Comparison, Boolean, arithmetic, conditional, and null-safe expressions
-- String, regular-expression, date, timestamp, and numeric functions
-- Casting types, parsing values, and handling malformed input
-- Null handling with `isNull`, `coalesce`, `fillna`, and `dropna`
-- Avoiding Python loops when a Spark expression can do the work
+- The `pyspark.sql.functions` API; Boolean, arithmetic, conditional, and null-safe expressions
+- String, regex, date, timestamp, numeric functions, parsing, and malformed input
+- Null handling; avoiding Python loops where Spark expressions can work
 
-### 5. Aggregations and relational operations
-- `groupBy`, aggregate functions, aliases, and multi-level summaries
-- Windows: partitioning, ordering, frames, ranking, lag/lead, and running totals
-- Inner, left, right, full, semi, and anti joins
-- Join keys, duplicate columns, null keys, and join validation
-- Unions, set operations, and combining differently shaped data
-- Nested data: structs, arrays, maps, explode, and higher-order functions
+### 5. Aggregations, joins, windows, and nested data
+- Grouped and multi-level aggregations
+- Windows: partitioning, ordering, frames, ranking, lag/lead, running totals, and tie behavior
+- Calendar ranges with `rangeBetween` versus row frames with `rowsBetween`
+- Inner, outer, semi, and anti joins; null keys and validation
+- Unions, structs, arrays, maps, explode, and higher-order functions
 
 ### 6. Spark SQL and catalogs
-- Temporary views and SQL queries over DataFrames
-- CTEs, subqueries, joins, aggregations, and window SQL
+- Temporary views, CTEs, subqueries, joins, aggregates, and window SQL
 - Databases, tables, catalogs, and managed versus external tables
-- SQL functions and interoperability between DataFrame API and SQL
-- Reading logical and physical plans with `explain`
+- DataFrame/SQL interoperability and logical/physical plans
 
-### 7. Reading and writing data
-- CSV, JSON, Parquet, and ORC; Avro where available
-- Reader and writer options, schemas, and corrupt-record handling
-- Compression, partitioned folders, and partition pruning
-- Append, overwrite, error-if-exists, and ignore save modes
-- File sizing, small-file problems, and schema evolution
-- Intro to table formats such as Delta Lake or Iceberg as optional extensions
+### 7. Reading, writing, and table formats
+- CSV, JSON, Parquet, ORC, reader/writer options, explicit schemas, and corrupt records
+- Compression, partitioned folders, partition pruning, and write modes
+- File sizing, small-file problems, and controlled schema evolution
+- Delta Lake or Iceberg concepts: transactions, MERGE/CDC, time travel, compaction, and retention
 
 ### 8. RDDs and lower-level APIs
-- RDDs, transformations, actions, and key-value operations
-- When the DataFrame API is preferable and when RDDs are useful
-- Serialization, closures, accumulators, and broadcast variables
-- Interoperability between RDDs and DataFrames
+- RDD transformations/actions, key-value operations, and DataFrame interoperability
+- `reduceByKey`, `aggregateByKey`, `combineByKey`, partitioning, `mapPartitions`, persistence, and checkpointing
+- Closures, serialization, accumulators, and broadcast variables; choosing DataFrames for structured data
 
 ### 9. User-defined functions
-- Why native Spark SQL functions are usually the first choice
-- Regular Python UDFs and their serialization/runtime costs
-- Pandas UDFs, Arrow, and vectorized processing
-- Type hints, return schemas, null behavior, and testing UDFs
+- Why built-in SQL functions are usually preferred
+- Python UDFs, Pandas UDFs, Arrow, type hints, null behavior, and testing
 
 ### 10. Performance and Spark internals
-- Jobs, stages, tasks, DAG scheduling, and the Catalyst optimizer
-- Reading physical plans and Spark UI execution details
-- Partitions, `repartition`, `coalesce`, and partition sizing
-- Shuffles, data skew, salting, and skew-aware joins
-- Broadcast joins, join strategies, and adaptive query execution
-- Caching and persistence levels; when caching hurts
-- Executor memory, garbage collection, parallelism, and common bottlenecks
-- Predicate pushdown, column pruning, and efficient file formats
-- Benchmarking changes and avoiding premature tuning
+- Jobs, stages, tasks, DAG scheduling, Catalyst, and adaptive query execution
+- Physical plans and Spark UI/event logs
+- Partitions, repartition/coalesce, shuffle, skew, salting, and skew-aware joins
+- Broadcast joins, caching/persistence, memory, garbage collection, and common bottlenecks
+- Predicate pushdown, column pruning, file formats, and evidence-led tuning
 
 ### 11. Structured Streaming
-- Streaming DataFrames and micro-batch processing
-- Sources and sinks; file streams and Kafka as an optional integration
-- Event time, processing time, windows, and watermarks
-- Stateful aggregations, late data, and output modes
-- Checkpointing, recovery, delivery guarantees, and idempotent writes
-- Monitoring and debugging a streaming query
+- Streaming DataFrames, micro-batches, sources, and sinks
+- Event time, processing time, windows, watermarks, state, late data, and output modes
+- Checkpointing, recovery, delivery guarantees, idempotent sinks, and monitoring
 
-### 12. Testing and production practices
-- Unit testing transformations with small deterministic DataFrames
-- Schema and data-quality checks; reusable validation rules
-- Local development, packaging, dependency management, and configuration
-- Submitting jobs with `spark-submit`; cluster deployment concepts
-- Logging, metrics, Spark UI, and operational monitoring
-- Secrets handling, access control, and safe handling of sensitive data
-- Idempotency, retries, checkpoints, and reproducible pipelines
-- Spark and Python version compatibility
+### 12. Incremental pipelines, quality, and governance
+- Bronze/silver/gold layers, incremental boundaries, CDC, replay, backfills, and idempotency
+- Schema contracts/drift, quarantine, data quality metrics, freshness, and quality SLAs
+- Lineage, catalogs, access control, privacy, retention, and secrets handling
 
-### 13. Advanced and ecosystem topics
+### 13. Testing, deployment, and operations
+- Deterministic unit and integration tests for values and schemas
+- Packaging, dependency/version pinning, `spark-submit`, and cluster deployment
+- Orchestration, retries, alerts, CI/CD, configuration, and safe backfills
+- Monitoring task skew, shuffle, spills, failures, memory, and output files
+
+### 14. Ecosystem and advanced topics
 - Spark Connect and client/server workflows
-- Pandas API on Spark
-- Arrow interoperability and performance trade-offs
-- MLlib: feature preparation, pipelines, estimators, and evaluation
+- Pandas API on Spark and Arrow interoperability
+- MLlib pipelines, estimators, and evaluation
 - Graph processing with GraphFrames as an optional extension
-- Table formats, catalogs, orchestration, and lakehouse design
-- Cost-aware design, resource sizing, and production architecture
+- Lakehouse formats, catalogs, resource sizing, cost, and production architecture
 
 ## Suggested projects
 
-1. **CSV cleanup:** ingest messy files, define schemas, clean nulls and invalid values, and write Parquet.
-2. **Retail analytics:** join orders, customers, and products; compute business metrics and window-based rankings.
-3. **Skewed data investigation:** inspect a slow join, identify skew, and compare a tuned plan.
+1. **CSV cleanup:** define schemas, clean nulls and invalid values, and write Parquet.
+2. **Retail analytics:** join orders, customers, and products; calculate business metrics and window rankings.
+3. **Skew investigation:** inspect a slow join, diagnose skew, and compare a tuned plan.
 4. **Streaming metrics:** aggregate event-time data with watermarks and recover from a checkpoint.
-5. **End-to-end pipeline:** make a tested, configurable batch pipeline with quality checks and clear logging.
+5. **Incremental CDC pipeline:** deduplicate source changes, quarantine invalid events, and maintain a current-state table.
+6. **Production capstone:** build a tested, configurable, observable batch pipeline with quality gates and a safe backfill path.
 
 ## Progress tracker
 
 - [ ] 01 — Create a Spark session and first DataFrame
 - [ ] 02 — Schemas, columns, and built-in functions
-- [ ] 03 — Aggregations and window functions
-- [ ] 04 — Joins and nested data
-- [ ] 05 — Spark SQL and query plans
-- [ ] 06 — File formats and data pipelines
-- [ ] 07 — RDDs and user-defined functions
-- [ ] 08 — Performance tuning
-- [ ] 09 — Structured Streaming
-- [ ] 10 — Testing, deployment, and capstone
+- [ ] 03 — Aggregations, joins, and window functions
+- [ ] 04 — SQL, files, and nested data
+- [ ] 05 — RDDs and user-defined functions
+- [ ] 06 — Performance and query plans
+- [ ] 07 — Structured Streaming
+- [ ] 08 — Incremental pipelines, CDC, and data quality
+- [ ] 09 — Testing, deployment, and operations
+- [ ] 10 — Capstone
 
 ## Working principles
 
 - Prefer DataFrames and built-in Spark expressions for structured data.
 - Declare schemas for repeatable pipelines instead of relying on inference.
 - Inspect plans and measurements before tuning.
-- Keep examples small locally, but reason about partitions and shuffles as if the data were large.
-- Record the Spark/Python versions used by each notebook when examples depend on version-specific behavior.
+- Keep local examples small, but reason about partitions and shuffles as if data were large.
+- Record the Spark/Python versions used when examples depend on version-specific behavior.
+- Treat retries and backfills as normal: design stable keys, deterministic transformations, and idempotent writes.
